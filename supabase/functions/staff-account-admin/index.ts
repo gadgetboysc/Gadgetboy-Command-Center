@@ -22,7 +22,7 @@ function safe(value: unknown, length = 254) {
 }
 
 function appRedirectUrl() {
-  return String(Deno.env.get("PUBLIC_APP_URL") || "https://rumsmokes.github.io/Gadgetboy-Command-Center").replace(/\/+$/, "");
+  return String(Deno.env.get("PUBLIC_APP_URL") || "https://gadgetboysc.github.io/Gadgetboy-Command-Center").replace(/\/+$/, "");
 }
 
 function adminClient() {

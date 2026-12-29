@@ -1100,7 +1100,7 @@ function getHostedAppUrl(): string {
   } catch {
     // ignore
   }
-  return 'https://rumsmokes.github.io/Gadgetboy-Command-Center';
+  return 'https://gadgetboysc.github.io/Gadgetboy-Command-Center';
 }
 
 function makeQrToken(): string {
