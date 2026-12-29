@@ -19,8 +19,8 @@ app.whenReady().then(async () => {
     bundle: true, platform: 'browser', format: 'iife', write: false,
     tsconfig: path.resolve(__dirname, '..', 'tsconfig.json'), loader: { '.css': 'empty' },
     plugins: [{ name: 'isolated-cloud-boundary', setup(build) {
-      build.onResolve({ filter: /(?:^@\/lib\/supabase$|^\.\/supabase$)/ }, () => ({ path: 'cloud', namespace: 'fixture' }));
-      build.onLoad({ filter: /.*/, namespace: 'fixture' }, () => ({ contents: `const query={select(){return this},is(){return this},order(){return this},limit(){return Promise.resolve({data:[],error:null})}};export const supabase={from:()=>query,channel:()=>({on(){return this},subscribe(){return this}}),removeChannel:async()=>{}};`, loader: 'js' }));
+      build.onResolve({ filter: /(?:^@\/lib\/supabase$|^\.\/supabase$|^\.\.\/lib\/supabase$)/ }, () => ({ path: 'cloud', namespace: 'fixture' }));
+      build.onLoad({ filter: /.*/, namespace: 'fixture' }, () => ({ contents: `const query={select(){return this},is(){return this},order(){return this},limit(){return Promise.resolve({data:[],error:null})}};export const isTestEnvironment=()=>false;export const getSupabaseRuntimeConfig=()=>({supabaseUrl:'',supabasePublishableKey:''});export const supabase={from:()=>query,channel:()=>({on(){return this},subscribe(){return this}}),removeChannel:async()=>{}};`, loader: 'js' }));
     } }],
   });
   const win = new BrowserWindow({ show: false, width: 1200, height: 950, webPreferences: { contextIsolation: true, nodeIntegration: false } });
@@ -63,9 +63,9 @@ app.whenReady().then(async () => {
     await win.webContents.executeJavaScript(`window.api.dbUpdate=async(key,id,row)=>{window.rows=window.rows.map(old=>old.id===id?row:old);return row};window.confirm=()=>true;true;`);
     await update(accidental);
     await win.webContents.executeJavaScript(`window.showAttention();true;`);
-    await waitFor(win, `document.querySelector('.command-center-panel h2').textContent==='Needs Attention' && [...document.querySelectorAll('.command-center-panel-record strong')].some(label=>label.textContent==='Device 11')`);
+    await waitFor(win, `document.querySelector('.command-center-panel h2').textContent==='Needs Attention' && [...document.querySelectorAll('.command-center-attention-row')].some(row=>row.textContent.includes('Device 11'))`);
     assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.command-center-metrics button strong').textContent`), '9');
-    await win.webContents.executeJavaScript(`{const row=[...document.querySelectorAll('.command-center-panel tr')].find(r=>r.querySelector('.command-center-panel-record strong')?.textContent==='Device 11');row.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,clientX:100,clientY:100}));}true;`);
+    await win.webContents.executeJavaScript(`{const row=[...document.querySelectorAll('.command-center-attention-row')].find(r=>r.textContent.includes('Device 11'));row.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,clientX:100,clientY:100}));}true;`);
     await waitFor(win, `[...document.querySelectorAll('button')].some(b=>b.textContent==='Restore Diagnostic Drop-Off to Active')`);
     await win.webContents.executeJavaScript(`[...document.querySelectorAll('button')].find(b=>b.textContent==='Restore Diagnostic Drop-Off to Active').click();true;`);
     await waitFor(win, `document.querySelector('.command-center-metrics button strong').textContent==='10' && window.rows.find(r=>r.id===11).checkoutDate===null`);

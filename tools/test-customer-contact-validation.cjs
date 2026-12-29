@@ -55,7 +55,6 @@ assert.match(consultationSource, /consumeWindowPayload\('consultation'\)/, 'Mobi
 assert.match(consultationSource, /setSelectedCustomer\(matched\)/, 'Consultation must preselect the matching saved client.');
 assert.match(desktopStyles, /grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)/, 'Desktop client actions must share one equal three-button row.');
 assert.match(mobileStyles, /\.gbpos-mobile \.gb-customer-primary-actions[\s\S]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)/, 'Mobile client actions must share one equal three-button row.');
-assert.match(saleWindowSource, /Ordering belongs to product sales, never consultation billing/);
 assert.match(saleWindowSource, /orderedDate:\s*consultation \|\| sale\.inStock \? null/);
 assert.match(saleWindowSource, /partsOrderUrl:\s*consultation \|\| sale\.inStock \? ''/);
 

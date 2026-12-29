@@ -69,93 +69,190 @@ jobs:
       - name: Typecheck electron main
         run: npx tsc -p tsconfig.electron.json --noEmit
 
+      - name: Build regression test assets
+        shell: pwsh
+        env:
+          VITE_SUPABASE_URL: http://127.0.0.1:54321
+          VITE_SUPABASE_PUBLISHABLE_KEY: local-test-publishable-key
+          VITE_SHOP_LOGIN_EMAIL: test@example.invalid
+        run: |
+          npx tsc --project tsconfig.electron.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npx vite build --config vite.config.ts
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Run release regression tests
         run: |
           npm run test:notifications:routing
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:sale-product-picker
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:quote-sales-prompt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:client-update-api
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:storage-fee-accrual
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:mobile-long-press
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:mobile-navigation
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:mobile-command-center
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:workorder-cloud-clock
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:print-qr-existing-record
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:workorder-eta-print-sync
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:workorder-checkin-routing
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:command-center-task-routing
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:workorder-workflow-sync
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:desktop-calendar-fit
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:order-accounting
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:workorder-item-sync
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:reliability-patch
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:commission
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:customer-contact
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:consultation-location
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:consultation-pricing
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:consultation-partners
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:distributor-url
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:inventory-consumption
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:inventory-variants
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:inventory-parent-ui
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:inventory-device-groups
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:inventory-repair-matching
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:checkout-inventory-variants
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:inventory-reorder
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:inventory-part-persistence
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:calendar-journal-sync
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:calendar-tasks
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:immediate-persistence
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:daily-look-shifts
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:desktop-navigation
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:admin-multiwindow
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:context-menu-layer
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:repair-deletion
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:catalog-settings-navigation
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:vendor-catalog
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:catalog-defaults
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:checkout-layout
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:checkout-completion
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:approved-release-form-and-display
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:scheduled-daily-operations
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:checkout-delivery
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:command-center-repair-details
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:command-center-workflow
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:command-center-move-to
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:command-center-agenda-delivery
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:work-order-lifecycle
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:repair-statistics
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:product-delivery
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:repair-compatibility
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:main-record-types
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:repair-device-filters
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:technician-sync
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:windows-update-install
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:print-qr-readiness
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:release-form-qr-runtime
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:receipt-qr-runtime
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:command-center-live-runtime
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:command-center-stale-refresh
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:command-center-scroll-regions
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:custom-build-ordering
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:release-0593-features
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:release-0613-features
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:release-0614-features
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:auto-update-relaunch
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:eod-ticket-close
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:cart-client-updates
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:purchase-budget
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:ticket-accounting
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:line-item-discounts
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:durant-access
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:durant-styled-review
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:web-pwa-release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run test:feedback-gidget
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tools/test-production-test-data-quarantine.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tools/test-fixture-cleanup.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tools/test-test-environment-isolation.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tools/test-collected-today-ledger.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tools/test-clover-reconciliation.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build electron main
         run: npx tsc --project tsconfig.electron.json

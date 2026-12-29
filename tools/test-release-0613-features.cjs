@@ -26,7 +26,7 @@ assert.match(workOrder, /onUpdateClient=\{\(\) => setClientUpdateOpen\(true\)\}/
 assert.match(products, /pickerSelections/);
 assert.match(products, /payloads\.length === 1 \? payloads\[0\] : payloads/);
 assert.match(saleItems, /Array\.isArray\(picked\) \? picked : \[picked\]/);
-assert.match(saleItems, /onChange\(\[\.\.\.items, \.\.\.rows\]/);
+assert.match(saleItems, /onChange\(\[\.\.\.currentItems, \.\.\.rows\]/, 'Multiple picked products must use the current item list.');
 
 assert.match(feedback, /event\.key !== 'Delete'/);
 assert.match(customerSearch, /event\.target === event\.currentTarget\) onClose\(\)/);

@@ -52,7 +52,7 @@ assert.match(saleItemsTable, /zIndex=\{100600\}/, 'The line-item menu must rende
 assert.match(saleItemsTable, /layout\?: 'stacked' \| 'split'/, 'Quick Checkout must provide a fixed split list/editor layout.');
 assert.match(saleItemsTable, /has-editor/, 'Mobile Quick Checkout must switch from its list to a dedicated item editor.');
 assert.match(saleItemsTable, /gb-sale-items-list-pane/, 'Quick Checkout must expose a separately controlled list pane.');
-assert.match(saleItemsTable, /gb-mobile-editor-back/, 'Mobile item editing must provide a direct return to the checkout list.');
+assert.match(saleItemsTable, /if \(quickCheckout\) \{\s*setEditing\(null\)/, 'Quick Checkout must not open the custom item editor for saved products.');
 assert.match(saleItemsTable, /gb-sale-item-editor-actions/, 'Mobile item Save and Cancel controls must remain reachable.');
 assert.match(saleItemsTable, /gb-sale-item-editor-fields/, 'Quick Checkout details must use a fixed, compact field pane.');
 assert.match(saleItemsTable, /gb-sale-items-table-wrap overflow-y-auto/, 'Only the catalog and checkout line lists should scroll.');

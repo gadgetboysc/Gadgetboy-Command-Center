@@ -5,7 +5,7 @@ import { attentionReasonsForWorkOrder, workOrderAgeDays, type AttentionReason } 
 import { buildRepairStatistics, repairPatternKey, type RepairStatistics } from './repairStatistics';
 import { productDeliveryFor } from './productDelivery';
 import { deriveOperationalStage, isOperationallyTerminal } from './repairWorkflow';
-import { collectReportingPayments } from './reportingAccounting';
+import { recordedPaymentRows } from './reportingAccounting';
 
 export type CommandCenterKind = 'workorder' | 'sale' | 'consultation';
 
@@ -169,7 +169,7 @@ function collectedPaymentAmount(payment: any) {
 }
 
 function paymentLedgerFor(record: any) {
-  return collectReportingPayments(record);
+  return recordedPaymentRows(record);
 }
 
 function paymentEventKey(record: CommandCenterRecord, payment: any) {

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.0 — Shop account handoff
+
+- Connects releases and new QR links to the shop-owned GitHub repository while retaining the existing Supabase project and staff accounts.
+- Keeps Collected Today limited to recorded payments and restores mobile access to the EOD cart.
+- Signs Android with the shop's new key. Existing Android installations require a one-time uninstall and reinstall after backing up local-only data.
+
 ## v0.1.46 (2026-11-15)
 
 - Adds a one-time **Remind me later** action to required Opening and Closing checklists; it returns at the technician’s selected later time without creating a fake completion.

@@ -17,7 +17,7 @@ assert.match(mobile, /gbpos:mobile-checkout-saved/, 'Mobile checkout save bridge
 assert.match(mobile, /gbpos:mobile-checkout-cancelled/, 'Mobile checkout cancel bridge is missing.');
 assert.match(workOrder, /remainingWorkOrderPaymentBuckets/, 'Work-order checkout must calculate remaining parts and labor independently.');
 assert.match(workOrder, /gb-wo-mobile-intake/, 'Mobile client information must be placed at the top.');
-assert.match(workOrder, /gb-wo-parts-card gb-wo-expandable/, 'Parts tracking must be collapsible on mobile.');
+assert.doesNotMatch(workOrder, /gb-wo-parts-card gb-wo-expandable/, 'Ordering details belong to the item, not a separate parts tracking panel.');
 assert.match(workOrder, /gb-wo-notes-expandable gb-wo-expandable/, 'Internal notes must be collapsible on mobile.');
 assert.match(quickSale, /gb-quick-checkout-header/, 'Quick Checkout needs its scoped mobile header.');
 assert.match(quickSale, /gb-quick-repair-results/, 'Quick repair catalog needs an independently scrollable result pane.');
